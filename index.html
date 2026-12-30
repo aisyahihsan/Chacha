@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You, My Friends</title>
+<meta name="claude:search" content="A thank-you card to friends. Tap the envelope to open the letter. Soft pink design with floating hearts.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#ffe3ec,#e9e1ff);color:#4a2b45;font-family:Georgia,serif;text-align:center;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#open{animation:bob 2s ease-in-out infinite}
+#open svg{width:min(260px,70vw);height:auto;display:block;margin:0 auto 16px;filter:drop-shadow(0 12px 20px #7a3b6b40)}
+#open span{font-size:1.2rem}
+@keyframes bob{50%{transform:translateY(-10px)}}
+</style>
+<button id="open" type="button">
+  <svg viewBox="0 0 200 140" aria-hidden="true">
+    <rect width="200" height="140" rx="12" fill="#fff"/>
+    <path d="M4 136 82 70M196 136 118 70" stroke="#f3b6cc" stroke-width="3" fill="none"/>
+    <path d="M4 6 100 84 196 6" stroke="#e98fb0" stroke-width="4" fill="none"/>
+    <path d="M100 104C70 84 78 62 91 65c5 1 8 5 9 8 1-3 4-7 9-8 13-3 21 19-9 39Z" fill="#e0527f"/>
+  </svg>
+  <span>You have a letter. Tap to open 💌</span>
+</button>
+
+<style>
+#letter{width:100%;max-width:480px;background:#fff;border-radius:18px;padding:40px 28px;box-shadow:0 18px 40px #7a3b6b30;animation:rise .8s ease both;position:relative;z-index:1}
+#letter h1{margin:0 0 20px;font-size:1.8rem;color:#c43d6c}
+#letter p{font-size:1.1rem;line-height:1.7}
+#letter .sign{margin-top:28px;font-style:italic;font-size:1.3rem;color:#c43d6c}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+</style>
+<article id="letter" hidden tabindex="-1">
+  <h1>Thank you, my friends 💖</h1>
+  <p><strong>Dear Sassy, Finaz, Donut, Mysa, Iffah, and all my friends,</strong></p>
+  <p>Thank you for choosing me as your friend, and for staying by my side since the first time we talked.</p>
+  <p>I haven't met all of you yet, but I'm always hoping that we can meet up soon.</p>
+  <p>Thank you for being part of my life this year.</p>
+  <img src="george-max.webp" alt="Max Verstappen and George Russell in their race suits" width="800" height="450" style="display:block;width:100%;height:auto;margin-top:20px;border:8px solid #fff;border-radius:6px;box-shadow:0 8px 20px #7a3b6b40;transform:rotate(-2deg)">
+  <p class="sign">— chacha verstappen</p>
+</article>
+
+<script>
+document.getElementById('open').addEventListener('click', function () {
+  this.hidden = true;
+  var letter = document.getElementById('letter');
+  letter.hidden = false;
+  letter.focus({preventScroll: true});
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hearts = ['💖','💕','🌸','✨'];
+  for (var i = 0; i < 30; i++) {
+    var h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = hearts[i % hearts.length];
+    h.style.left = Math.random() * 95 + 'vw';
+    h.style.fontSize = 16 + Math.random() * 20 + 'px';
+    h.style.animationDuration = 4 + Math.random() * 4 + 's';
+    h.style.animationDelay = Math.random() * 2 + 's';
+    h.addEventListener('animationend', function (e) { e.target.remove(); });
+    document.body.appendChild(h);
+  }
+});
+</script>
+</body>
+</html>
